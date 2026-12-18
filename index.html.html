@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandrika Konathala — LinkedIn Analytics (Sep 20 – Dec 18, 2026)</title>
+<style>
+  :root {
+    --bg: #faf6ee;
+    --panel: #fffdf8;
+    --panel-alt: #f4ecdc;
+    --border: #e2d3b3;
+    --text: #2a2216;
+    --muted: #6e5d43;
+    --gold: #b8860b;
+    --gold-bright: #d4a017;
+    --gold-soft: #f5e6be;
+    --bronze: #8c6239;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at top right, #f3e7cd 0%, var(--bg) 58%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 18px 48px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .subtitle { color: var(--muted); font-size: 0.94rem; margin-top: 4px; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--panel);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(138, 102, 24, 0.06);
+  }
+  .tab-btn {
+    flex: 1 1 180px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--panel-alt); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #c9971c, #9f7008);
+    color: #fffdf8;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(138, 102, 24, 0.07);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+  .legend { display: flex; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  .bar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    align-items: end;
+    height: 280px;
+    padding: 20px 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .bar-pair {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 210px;
+  }
+  .bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    width: 36px;
+  }
+  .bar-val { font-size: 0.74rem; color: var(--muted); margin-bottom: 5px; white-space: nowrap; font-weight: 600; }
+  .bar {
+    width: 100%;
+    border-radius: 7px 7px 2px 2px;
+    transition: height 0.3s ease;
+    min-height: 4px;
+  }
+  .bar.imp { background: linear-gradient(180deg, #deb13b, #a6780a); }
+  .bar.eng { background: linear-gradient(180deg, #8c6239, #5c3d22); }
+  .bar-label { font-size: 0.85rem; font-weight: 600; color: var(--text); text-align: center; }
+  .note { color: var(--muted); font-size: 0.86rem; margin-top: 14px; }
+  .pie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .pie-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .pie-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    align-self: flex-start;
+  }
+  .pie-svg { width: 210px; height: 210px; overflow: visible; }
+  .pie-list { width: 100%; list-style: none; display: grid; gap: 7px; font-size: 0.88rem; }
+  .pie-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--panel-alt);
+    border: 1px solid #eadcc0;
+  }
+  .pie-list li span:first-child { display: flex; align-items: center; }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+  }
+  .tile {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    grid-column: span 4;
+    box-shadow: 0 4px 16px rgba(138, 102, 24, 0.06);
+  }
+  .tile.hero {
+    grid-column: span 8;
+    background: linear-gradient(135deg, #fff9ea 0%, #f3e2b8 100%);
+    border-color: #d4ad4d;
+  }
+  .tile.full { grid-column: span 12; }
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .big-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-top: 6px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .tile-sub { color: var(--muted); font-size: 0.86rem; margin-top: 6px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    background: #fffdf8;
+    border: 1px solid #d4ad4d;
+    color: #5e4407;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .tile, .tile.hero { grid-column: span 12; }
+    .bar-grid { gap: 8px; }
+    .bar-wrap { width: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Chandrika Konathala</h1>
+      <p class="subtitle">LinkedIn Analytics Pulse &middot; Sep 20 &ndash; Dec 18, 2026</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Dashboard views">
+    <button class="tab-btn active" type="button" data-tab="bar">Option 1: Monthly Bar</button>
+    <button class="tab-btn" type="button" data-tab="pie">Option 2: Audience Pie</button>
+    <button class="tab-btn" type="button" data-tab="bento">Option 3: Bento Pulse</button>
+  </nav>
+
+  <section id="view-bar" class="view active card">
+    <div class="controls">
+      <div class="legend">
+        <span><i class="dot" style="background:#c7961a"></i>Impressions</span>
+        <span><i class="dot" style="background:#7a532f"></i>Engagements (scaled to fit)</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="exclude-spike">
+        Exclude Dec 18 spike (20,432 imp / 159 eng)
+      </label>
+    </div>
+    <div id="bar-chart" class="bar-grid"></div>
+    <p id="bar-note" class="note"></p>
+  </section>
+
+  <section id="view-pie" class="view card">
+    <div class="pie-grid">
+      <div class="pie-box">
+        <div class="pie-title">Audience Seniority</div>
+        <svg id="pie-seniority" class="pie-svg" viewBox="-1.15 -1.15 2.3 2.3" aria-label="Audience seniority pie chart"></svg>
+        <ul id="list-seniority" class="pie-list"></ul>
+      </div>
+      <div class="pie-box">
+        <div class="pie-title">Top Industries</div>
+        <svg id="pie-industry" class="pie-svg" viewBox="-1.15 -1.15 2.3 2.3" aria-label="Top industries pie chart"></svg>
+        <ul id="list-industry" class="pie-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-bento" class="view">
+    <div class="bento">
+      <div class="tile hero">
+        <div class="kicker">Breakout Moment &middot; Dec 17 Post</div>
+        <div class="big-num">20,062 impressions</div>
+        <p class="tile-sub">Procurement perspectives post drove 154 engagements and 53.3% of all 90-day impressions.</p>
+        <div class="pill-row">
+          <span class="pill">Dec 18 total: 20,432 imp</span>
+          <span class="pill">Dec 18 engagements: 159</span>
+          <span class="pill">+40 followers on Dec 18</span>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="kicker">Total Impressions</div>
+        <div class="big-num">37,648</div>
+        <p class="tile-sub">Sep 20 &ndash; Dec 18, 2026</p>
+      </div>
+      <div class="tile">
+        <div class="kicker">Members Reached</div>
+        <div class="big-num">20,364</div>
+        <p class="tile-sub">Unique LinkedIn members</p>
+      </div>
+      <div class="tile">
+        <div class="kicker">Total Followers</div>
+        <div class="big-num">1,362</div>
+        <p class="tile-sub">As of Dec 18, 2026</p>
+      </div>
+      <div class="tile">
+        <div class="kicker">Total Engagements</div>
+        <div class="big-num">532</div>
+        <p class="tile-sub">Dec 1 spike: 94 engagements</p>
+      </div>
+      <div class="tile full">
+        <div class="kicker">Follower Growth Spikes</div>
+        <div class="pill-row">
+          <span class="pill">Dec 18: +40 new followers</span>
+          <span class="pill">Dec 14: +29 new followers</span>
+          <span class="pill">Dec 9: +19 new followers</span>
+          <span class="pill">Dec 15: +16 new followers</span>
+          <span class="pill">Oct 21: +12 new followers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const monthlyFull = [
+    { label: "Sep 20–30", imp: 766, eng: 13 },
+    { label: "Oct", imp: 4195, eng: 40 },
+    { label: "Nov", imp: 6383, eng: 125 },
+    { label: "Dec 1–18", imp: 26304, eng: 354 }
+  ];
+  const monthlyNoSpike = [
+    { label: "Sep 20–30", imp: 766, eng: 13 },
+    { label: "Oct", imp: 4195, eng: 40 },
+    { label: "Nov", imp: 6383, eng: 125 },
+    { label: "Dec 1–17", imp: 5872, eng: 195 }
+  ];
+
+  function renderBars(excludeSpike) {
+    const data = excludeSpike ? monthlyNoSpike : monthlyFull;
+    const maxImp = Math.max(...data.map(d => d.imp));
+    const maxEng = Math.max(...data.map(d => d.eng));
+    const chart = document.getElementById("bar-chart");
+    chart.innerHTML = data.map(d => {
+      const impH = Math.round((d.imp / maxImp) * 180);
+      const engH = Math.round((d.eng / maxEng) * 180);
+      return `
+        <div class="bar-col">
+          <div class="bar-pair">
+            <div class="bar-wrap">
+              <span class="bar-val">${d.imp.toLocaleString()}</span>
+              <div class="bar imp" style="height:${impH}px"></div>
+            </div>
+            <div class="bar-wrap">
+              <span class="bar-val">${d.eng.toLocaleString()}</span>
+              <div class="bar eng" style="height:${engH}px"></div>
+            </div>
+          </div>
+          <div class="bar-label">${d.label}</div>
+        </div>
+      `;
+    }).join("");
+    document.getElementById("bar-note").textContent = excludeSpike
+      ? "Excluding Dec 18 shows steady growth from 766 impressions in late September to 6,383 in November and 5,872 across Dec 1–17."
+      : "Including Dec 18 (20,432 impressions, 159 engagements) lifts December to 26,304 impressions and 354 engagements.";
+  }
+
+  const seniorityData = [
+    { name: "Senior", pct: 36, color: "#b8860b" },
+    { name: "Entry", pct: 20, color: "#d4a83b" },
+    { name: "Director", pct: 10, color: "#8c6239" },
+    { name: "Manager", pct: 10, color: "#c9974c" },
+    { name: "VP", pct: 6, color: "#6e4b2a" },
+    { name: "CXO", pct: 3, color: "#e2c374" },
+    { name: "Owner", pct: 3, color: "#a17948" },
+    { name: "Partner", pct: 2, color: "#4f3720" },
+    { name: "Other", pct: 10, color: "#d8cbb2" }
+  ];
+
+  const industryData = [
+    { name: "Oil and Gas", pct: 27, color: "#b8860b" },
+    { name: "IT Services", pct: 6, color: "#d4a83b" },
+    { name: "Logistics & Supply Chain", pct: 4, color: "#8c6239" },
+    { name: "Construction", pct: 4, color: "#c9974c" },
+    { name: "Staffing", pct: 4, color: "#6e4b2a" },
+    { name: "Business Consulting", pct: 4, color: "#a17948" },
+    { name: "Other", pct: 51, color: "#d8cbb2" }
+  ];
+
+  function renderPie(svgId, listId, items) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.getElementById(svgId);
+    const list = document.getElementById(listId);
+    let cumulative = 0;
+
+    items.forEach(item => {
+      const startAngle = cumulative * 2 * Math.PI - Math.PI / 2;
+      cumulative += item.pct / 100;
+      const endAngle = cumulative * 2 * Math.PI - Math.PI / 2;
+      const x1 = Math.cos(startAngle);
+      const y1 = Math.sin(startAngle);
+      const x2 = Math.cos(endAngle);
+      const y2 = Math.sin(endAngle);
+      const largeArc = item.pct > 50 ? 1 : 0;
+
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", `M 0 0 L ${x1} ${y1} A 1 1 0 ${largeArc} 1 ${x2} ${y2} Z`);
+      path.setAttribute("fill", item.color);
+      path.setAttribute("stroke", "#fffdf8");
+      path.setAttribute("stroke-width", "0.025");
+      svg.appendChild(path);
+
+      const li = document.createElement("li");
+      li.innerHTML = `<span><i class="dot" style="background:${item.color}"></i>${item.name}</span><strong>${item.pct}%</strong>`;
+      list.appendChild(li);
+    });
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.getElementById("exclude-spike").addEventListener("change", e => {
+    renderBars(e.target.checked);
+  });
+
+  renderBars(false);
+  renderPie("pie-seniority", "list-seniority", seniorityData);
+  renderPie("pie-industry", "list-industry", industryData);
+</script>
+</body>
+</html>
